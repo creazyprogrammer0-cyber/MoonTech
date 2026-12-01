@@ -206,24 +206,37 @@ export function TestimonialsSection() {
             role="group"
             aria-label="Choose a story"
           >
-            {TESTIMONIAL_SLIDES.map((s, idx) => (
-              <button
-                key={s.id}
-                type="button"
-                suppressHydrationWarning
-                className={`testi__dot ${idx === activeIdx ? 'is-active' : ''}`}
-                aria-label={`Story ${idx + 1} of ${TESTIMONIAL_SLIDES.length}`}
-                aria-current={idx === activeIdx ? 'true' : 'false'}
-                style={{ '--dur': '6000ms' } as React.CSSProperties}
-                onClick={() => setActiveIdx(idx)}
-              >
-                <span />
-              </button>
-            ))}
+            {TESTIMONIAL_SLIDES.map((s, idx) => {
+              const isActive = idx === activeIdx;
+              return (
+                <button
+                  key={s.id}
+                  type="button"
+                  suppressHydrationWarning
+                  className={`testi__dot ${isActive ? 'is-active' : ''} ${
+                    isActive && !paused ? 'is-running' : ''
+                  }`}
+                  aria-label={`Story ${idx + 1} of ${TESTIMONIAL_SLIDES.length}`}
+                  aria-current={isActive ? 'true' : 'false'}
+                  style={{ '--dur': '6000ms' } as React.CSSProperties}
+                  onClick={() => setActiveIdx(idx)}
+                >
+                  <span />
+                </button>
+              );
+            })}
           </div>
 
           <div className="testi__viewport">
-            <div className="testi__track" aria-live="off">
+            <div
+              className="testi__track"
+              aria-live="off"
+              style={
+                {
+                  '--active-idx': activeIdx,
+                } as React.CSSProperties
+              }
+            >
               {TESTIMONIAL_SLIDES.map((slide, idx) => {
                 const isActive = idx === activeIdx;
                 return (
@@ -233,6 +246,9 @@ export function TestimonialsSection() {
                     aria-roledescription="slide"
                     aria-label={`Story ${idx + 1} of ${TESTIMONIAL_SLIDES.length}`}
                     aria-hidden={!isActive}
+                    onClick={() => {
+                      if (!isActive) setActiveIdx(idx);
+                    }}
                   >
                     <figure className="testi__media">
                       {slide.type === 'photo' ? (

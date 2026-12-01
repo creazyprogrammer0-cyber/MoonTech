@@ -148,8 +148,107 @@ export default async function CaseStudyDetailPage({
                 </figure>
               ))}
             </div>
+
+            <div className="study__cta">
+              <p>Building something similarly complex?</p>
+              <a className="btn btn--primary" href="#contact">
+                <span>Discuss Your Project</span>
+                <svg
+                  className="btn__icon"
+                  viewBox="0 0 20 20"
+                  fill="none"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M6 14 14 6M7.5 6H14v6.5"
+                    stroke="currentColor"
+                    strokeWidth="1.5"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                </svg>
+              </a>
+            </div>
           </div>
         </article>
+
+        <section
+          className="sec study__related"
+          aria-labelledby="related-work-title"
+        >
+          <div className="sec__inner">
+            <div className="study__related-head" data-reveal="true">
+              <div>
+                <p className="eyebrow">
+                  <span className="eyebrow__badge" aria-hidden="true">
+                    <img
+                      src="/brand/icon-badge.svg"
+                      width={18}
+                      height={18}
+                      alt=""
+                    />
+                  </span>
+                  More Selected Work
+                </p>
+                <h2 className="display" id="related-work-title">
+                  <span className="display__line">Explore Other</span>
+                  <em className="display__em">Case Studies.</em>
+                </h2>
+              </div>
+              <Link className="btn btn--secondary" href="/work">
+                <span>View All Works</span>
+                <svg
+                  className="btn__icon"
+                  viewBox="0 0 20 20"
+                  fill="none"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M6 14 14 6M7.5 6H14v6.5"
+                    stroke="currentColor"
+                    strokeWidth="1.5"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                </svg>
+              </Link>
+            </div>
+
+            <div className="study__related-grid">
+              {CASE_STUDIES.map((cs) => (
+                <Link
+                  key={cs.slug}
+                  className="wcard"
+                  href={`/work/${cs.slug}`}
+                  data-reveal="true"
+                >
+                  <figure className="wcard__media">
+                    <img
+                      src={cs.coverImg}
+                      width={2400}
+                      height={1500}
+                      alt={cs.client}
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  </figure>
+                  <div className="wcard__body">
+                    <h3 className="wcard__title">
+                      {cs.titlePrefix}
+                      <em className="wcard__accent">{cs.titleAccent}</em>
+                    </h3>
+                    <p className="wcard__desc">{cs.summary}</p>
+                    <p className="wcard__tags">
+                      <span className="wcard__tag">{cs.duration}</span>
+                      <span className="wcard__dot" aria-hidden="true" />
+                      <span className="wcard__tag">{cs.industry}</span>
+                    </p>
+                  </div>
+                </Link>
+              ))}
+            </div>
+          </div>
+        </section>
 
         <InquirySection />
         <TestimonialsSection />

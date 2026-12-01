@@ -140,3 +140,23 @@ html[data-perf="low"] .work__bar-in {
 .collage__panel:hover .collage__col {
   animation-play-state: paused;
 }
+
+/* Testimonial Carousel Track Translation */
+.testi__track {
+  transform: translate3d(
+    calc(var(--active-idx, 0) * -1617 * var(--u)),
+    0,
+    0
+  );
+}
+
+@media (max-width: 900px) {
+  .testi__track {
+    transform: translate3d(
+      calc(var(--active-idx, 0) * (-100% - 24px)),
+      0,
+      0
+    );
+  }
+}
+

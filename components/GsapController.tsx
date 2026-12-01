@@ -136,7 +136,40 @@ export default function GsapController() {
         });
       }
 
-      // 6. Subtle parallax on section media frames (.story__img img, .case__media img)
+      // 6. Selected Work sticky bar (.work__bar.stick-bar) and active project counter (01..03)
+      const stickBar = document.querySelector<HTMLElement>('.work__bar.stick-bar');
+      const countEl = document.querySelector<HTMLElement>('.work__bar-count');
+      const caseCards = gsap.utils.toArray<HTMLElement>('.work__list .case');
+      if (stickBar && caseCards.length > 0) {
+        ScrollTrigger.create({
+          trigger: '.work__list',
+          start: 'top 120px',
+          end: 'bottom 240px',
+          onToggle: (self) => {
+            stickBar.classList.toggle('is-stuck', self.isActive);
+          },
+        });
+
+        caseCards.forEach((card, idx) => {
+          ScrollTrigger.create({
+            trigger: card,
+            start: 'top 55%',
+            end: 'bottom 55%',
+            onEnter: () => {
+              if (countEl) {
+                countEl.innerHTML = `0${idx + 1} <span>/ 0${caseCards.length}</span>`;
+              }
+            },
+            onEnterBack: () => {
+              if (countEl) {
+                countEl.innerHTML = `0${idx + 1} <span>/ 0${caseCards.length}</span>`;
+              }
+            },
+          });
+        });
+      }
+
+      // 7. Subtle parallax on section media frames (.story__img img, .case__media img)
       const parallaxImgs = gsap.utils.toArray<HTMLElement>(
         '.case__media img, .reel__poster'
       );

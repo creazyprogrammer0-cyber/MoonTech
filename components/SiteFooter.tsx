@@ -132,10 +132,12 @@ export default function SiteFooter() {
           </p>
           <ul className="footer__socials">
             <li>
-              <span
+              <a
                 className="footer__social"
+                href="https://facebook.com"
+                target="_blank"
+                rel="noopener noreferrer"
                 aria-label="Facebook"
-                role="img"
               >
                 <img
                   src="/brand/footer/facebook.svg"
@@ -143,13 +145,15 @@ export default function SiteFooter() {
                   height={16}
                   alt=""
                 />
-              </span>
+              </a>
             </li>
             <li>
-              <span
+              <a
                 className="footer__social"
+                href="https://x.com"
+                target="_blank"
+                rel="noopener noreferrer"
                 aria-label="X / Twitter"
-                role="img"
               >
                 <img
                   src="/brand/footer/twitter.svg"
@@ -157,13 +161,15 @@ export default function SiteFooter() {
                   height={16}
                   alt=""
                 />
-              </span>
+              </a>
             </li>
             <li>
-              <span
+              <a
                 className="footer__social"
+                href="https://instagram.com"
+                target="_blank"
+                rel="noopener noreferrer"
                 aria-label="Instagram"
-                role="img"
               >
                 <img
                   src="/brand/footer/instagram.svg"
@@ -171,13 +177,15 @@ export default function SiteFooter() {
                   height={16}
                   alt=""
                 />
-              </span>
+              </a>
             </li>
             <li>
-              <span
+              <a
                 className="footer__social"
+                href="https://linkedin.com"
+                target="_blank"
+                rel="noopener noreferrer"
                 aria-label="LinkedIn"
-                role="img"
               >
                 <img
                   src="/brand/footer/linkedin.svg"
@@ -185,21 +193,21 @@ export default function SiteFooter() {
                   height={16}
                   alt=""
                 />
-              </span>
+              </a>
             </li>
           </ul>
           <p className="footer__legal">
-            <span>Terms of Use</span>
+            <Link href="/contact">Terms of Use</Link>
             <span className="footer__sep" aria-hidden="true">
               {' '}
               ⁍{' '}
             </span>
-            <span>Privacy Policy</span>
+            <Link href="/contact">Privacy Policy</Link>
             <span className="footer__sep" aria-hidden="true">
               {' '}
               ⁍{' '}
             </span>
-            <Link href="/contact">Sitemap</Link>
+            <Link href="/work">Sitemap</Link>
           </p>
         </div>
       </div>

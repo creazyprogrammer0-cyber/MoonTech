@@ -68,7 +68,7 @@ export const CASE_STUDIES: CaseStudyData[] = [
     fullTitle: 'Calliana — Virtual Receptionist Call Platform',
     industry: 'Customer Service',
     duration: '3 months',
-    caseBg: '#ff8db7',
+    caseBg: '#fbe9e0',
     coverImg: '/images/moontech_case_lumina_1795982374953.jpg',
     showcaseImg: '/images/moontech_case_lumina_1795982374953.jpg',
     galleryImgs: [
@@ -161,7 +161,7 @@ export const CASE_STUDIES: CaseStudyData[] = [
     fullTitle: 'Supreme Prospects — Athletic Recruitment Platform',
     industry: 'Sports Tech',
     duration: '12 weeks',
-    caseBg: '#ffbf60',
+    caseBg: '#e6effc',
     coverImg: '/images/moontech_case_apex_1795982377285.jpg',
     showcaseImg: '/images/moontech_case_apex_1795982377285.jpg',
     galleryImgs: [
@@ -244,7 +244,7 @@ export const CASE_STUDIES: CaseStudyData[] = [
     fullTitle: 'Nexus Courier — Logistics & Fleet Management Platform',
     industry: 'Logistics',
     duration: '14 weeks',
-    caseBg: '#3ec7fb',
+    caseBg: '#e4f2ee',
     coverImg: '/images/moontech_case_velox_1795982378080.jpg',
     showcaseImg: '/images/moontech_case_velox_1795982378080.jpg',
     galleryImgs: [

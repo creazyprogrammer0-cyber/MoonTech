@@ -1,23 +1,29 @@
 @import "tailwindcss";
 
 /* ==========================================================================
-   Modern Reliable Architectural Background & Surface Palette Override
+   MoonTech Unified Architectural Color System & High-Contrast Visibility
    ========================================================================== */
 :root {
   --zt-base: #f4f7fb !important;
-  --zt-canvas: #eaf0f8 !important;
-  --zt-line: #d5dfec !important;
-  --zt-ink: #0a162e !important;
+  --zt-canvas: #e8eff8 !important;
+  --zt-line: #d0dcea !important;
+  --zt-ink: #0f1e3a !important;
   --zt-ink-strong: #070d19 !important;
-  --stick-bg: #eef3f9 !important;
+  --zt-orange: #fd5600 !important;
+  --zt-muted: #334155 !important;
+  --zt-subtle: #475569 !important;
+  --stick-bg: #edf2f9 !important;
 }
 
 html,
 body {
   background-color: var(--zt-base) !important;
+  color: var(--zt-ink) !important;
 }
 
-/* Synchronize all light & tinted sections to the modern architectural slate-ivory palette */
+/* --------------------------------------------------------------------------
+   1. Unified Architectural Section Surfaces (Zero Warm-Beige Clashes)
+   -------------------------------------------------------------------------- */
 .clients,
 .work,
 .work[data-stack="full"] .work__head,
@@ -29,7 +35,7 @@ body {
 .svc-list,
 .svc-sec--tint,
 .study {
-  background-color: #eef3f9 !important;
+  background-color: #edf2f9 !important;
 }
 
 .statement,
@@ -38,22 +44,26 @@ body {
 .build,
 .compare,
 .sec--white,
-.study__related {
+.study__related,
+.wgrid {
   background-color: #f8fafd !important;
 }
 
 .proof__inner {
-  background-color: #eef3f9 !important;
-  border: 1px solid #dce5f2;
+  background-color: #ffffff !important;
+  border: 1px solid #d5e0ee !important;
   border-radius: 16px;
+  padding: clamp(24px, calc(40 * var(--u)), 40px);
+  box-shadow: 0 12px 32px -14px rgba(7, 13, 25, 0.06);
 }
 
 .sec--warm,
 .intro,
 .collage-hero,
 .areas,
-.showreel {
-  background-color: #ecf2f9 !important;
+.showreel,
+.svc-sec:not(.svc-sec--tint) {
+  background-color: #f1f5fb !important;
 }
 
 .band,
@@ -61,16 +71,146 @@ body {
   background-color: #e6eef8 !important;
 }
 
-/* Smooth hero & collage gradient fades harmonized with #F4F7FB */
+.study__hero {
+  background: radial-gradient(
+      90% 80% at 80% 20%,
+      rgba(253, 86, 0, 0.08),
+      transparent 70%
+    ),
+    linear-gradient(180deg, #e8eff8 0%, #edf2f9 100%) !important;
+}
+
+/* Harmonize all media placeholders & cards from legacy warm beige to cool slate */
+.svc-row__media,
+.intro__media,
+.story__img,
+.person__photo,
+.study__gallery figure,
+.pill {
+  background-color: #e2ebf6 !important;
+  border-color: #cbd8ea !important;
+}
+
+.card {
+  background-color: #ffffff !important;
+  border: 1px solid #d5e0ee !important;
+}
+
+.sec--warm .card,
+.cards--outlined .card {
+  background-color: #ffffff !important;
+  border: 1px solid #d0dcea !important;
+}
+
+.area {
+  background-color: #ffffff !important;
+  border: 1px solid #d0dcea !important;
+}
+
+.area__icon {
+  background-color: rgba(253, 86, 0, 0.1) !important;
+  border: 1px solid rgba(253, 86, 0, 0.22) !important;
+}
+
+.area__tags li {
+  background-color: #edf2f9 !important;
+  border: 1px solid #d5e0ee !important;
+  color: var(--zt-ink-strong) !important;
+}
+
+/* --------------------------------------------------------------------------
+   2. Header Navigation & Mega-Dropdown High-Contrast Visibility
+   -------------------------------------------------------------------------- */
+.site-header:not(.is-on-dark) .nav {
+  background: rgba(244, 247, 251, 0.86) !important;
+  -webkit-backdrop-filter: blur(14px) saturate(1.4) !important;
+  backdrop-filter: blur(14px) saturate(1.4) !important;
+  border-bottom: 1px solid #d0dcea !important;
+}
+
+.site-header.is-scrolled .nav {
+  background: rgba(248, 250, 253, 0.95) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(1.5) !important;
+  backdrop-filter: blur(18px) saturate(1.5) !important;
+  border-bottom: 1px solid #cbd8ea !important;
+  box-shadow: 0 10px 30px -16px rgba(7, 13, 25, 0.14) !important;
+}
+
+.site-header.is-on-dark:not(.is-scrolled) .nav {
+  background: rgba(7, 13, 25, 0.64) !important;
+  -webkit-backdrop-filter: blur(14px) saturate(1.4) !important;
+  backdrop-filter: blur(14px) saturate(1.4) !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14) !important;
+}
+
+.svc-menu {
+  background: rgba(8, 16, 34, 0.97) !important;
+  -webkit-backdrop-filter: blur(22px) saturate(1.6) !important;
+  backdrop-filter: blur(22px) saturate(1.6) !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  border-radius: 12px !important;
+  box-shadow: 0 28px 64px -12px rgba(4, 10, 24, 0.55) !important;
+}
+
+.svc-menu__label {
+  color: #fd5600 !important;
+  font-weight: 600 !important;
+}
+
+.svc-menu__grid {
+  column-rule-color: rgba(255, 255, 255, 0.14) !important;
+}
+
+.svc-menu__grid > li:not(.is-last) {
+  border-bottom-color: rgba(255, 255, 255, 0.14) !important;
+}
+
+.svc-menu__name {
+  color: #ffffff !important;
+}
+
+.svc-menu__note {
+  color: #cbd5e1 !important;
+}
+
+.mobile-menu {
+  background: rgba(248, 250, 253, 0.98) !important;
+  border-top: 1px solid #cbd8ea !important;
+  box-shadow: 0 20px 40px -16px rgba(7, 13, 25, 0.18) !important;
+}
+
+/* --------------------------------------------------------------------------
+   3. Hero & Page Hero Readability & 3D Backdrop Harmony
+   -------------------------------------------------------------------------- */
+.hero__content {
+  background: radial-gradient(
+    80% 85% at 38% 50%,
+    rgba(244, 247, 251, 0.88) 0%,
+    rgba(244, 247, 251, 0.62) 65%,
+    rgba(244, 247, 251, 0) 100%
+  );
+  border-radius: 24px;
+}
+
+.hero .lede {
+  color: #1e293b !important;
+  font-weight: 500 !important;
+}
+
+.hero .trust {
+  color: var(--zt-ink-strong) !important;
+  font-weight: 500 !important;
+}
+
 .hero:after {
   background: radial-gradient(
       120% 70% at 30% 42%,
-      rgba(244, 247, 251, 0.65),
+      rgba(244, 247, 251, 0.72),
       rgba(244, 247, 251, 0) 70%
     ),
     linear-gradient(
-      rgba(244, 247, 251, 0.88) 0%,
-      rgba(244, 247, 251, 0.78) 58%,
+      rgba(244, 247, 251, 0.92) 0%,
+      rgba(244, 247, 251, 0.82) 58%,
       rgba(244, 247, 251, 0.45) 76%,
       rgba(244, 247, 251, 0) 100%
     ) !important;
@@ -84,29 +224,376 @@ body {
   background: linear-gradient(rgba(244, 247, 251, 0), #f4f7fb) !important;
 }
 
-html .work__bar-in,
-html[data-perf="low"] .work__bar-in {
-  background: rgba(238, 243, 249, 0.96) !important;
+/* Page Hero (/work and /contact) high-contrast scrim & crisp display title */
+.page-hero:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: radial-gradient(
+      70% 65% at 50% 52%,
+      rgba(244, 247, 251, 0.88) 0%,
+      rgba(244, 247, 251, 0.58) 65%,
+      rgba(244, 247, 251, 0.32) 100%
+    ),
+    linear-gradient(
+      180deg,
+      rgba(244, 247, 251, 0.85) 0%,
+      rgba(244, 247, 251, 0.4) 50%,
+      rgba(237, 242, 249, 0.92) 100%
+    );
+  pointer-events: none;
 }
 
-/* Subtle modern elevation & border refinement on cards */
+.page-hero__title {
+  color: var(--zt-ink-strong) !important;
+  -webkit-text-stroke: 0.12em rgba(255, 255, 255, 0.92) !important;
+  text-shadow: 0 12px 32px rgba(7, 13, 25, 0.12);
+}
+
+/* Dark Heroes (/services and /services/[slug]) unified obsidian-navy depth */
+.dark-hero,
+.svc-hero {
+  background-color: #070e1c !important;
+}
+
+.svc-hero:before {
+  background: linear-gradient(
+    90deg,
+    rgba(7, 14, 28, 0.88) 0%,
+    rgba(7, 14, 28, 0.68) 55%,
+    rgba(7, 14, 28, 0.45) 100%
+  ) !important;
+}
+
+.svc-hero__text,
+.dark-hero__text {
+  color: #dbe4f0 !important;
+}
+
+/* --------------------------------------------------------------------------
+   4. Typography & Muted Copy Contrast Boost (WCAG AA+/AAA Readability)
+   -------------------------------------------------------------------------- */
+.eyebrow,
+.clients__title {
+  color: var(--zt-ink-strong) !important;
+}
+
+.sub,
+.sub--soft,
+.sub--dim,
+.aside-text p {
+  color: var(--zt-muted) !important;
+}
+
+.card__text,
+.cards--outlined .card__text,
+.areas__text,
+.area__text,
+.pcard__desc,
+.wcard__desc,
+.svc-row__summary,
+.svc-item__text,
+.acc__panel p,
+.person__caption span,
+.proof__role,
+.proof__rating strong,
+.proof__badge-label,
+.case__person-text span,
+.study__quote footer,
+.cmp__name > span,
+.collage-hero__label span:last-child:not(.collage-hero__label-kicker) {
+  color: var(--zt-muted) !important;
+}
+
+.acc__q button {
+  color: var(--zt-ink-strong) !important;
+}
+
+.acc__icon {
+  border-color: #64748b !important;
+}
+
+.logo-slot__name {
+  color: #334155 !important;
+}
+
+/* Fix ultra-thin font-weight 200 items on Services & Work pages */
+.svc-item__title {
+  font-weight: 500 !important;
+  color: var(--zt-ink-strong) !important;
+}
+
+.svc-item__num {
+  font-weight: 600 !important;
+  color: var(--zt-ink) !important;
+  background-color: #dce6f4 !important;
+}
+
+.svc-item {
+  border-bottom-color: #cbd8ea !important;
+}
+
+.wcard__tag {
+  font-weight: 500 !important;
+  color: var(--zt-ink-strong) !important;
+  background-color: #dce6f4 !important;
+  border: 1px solid #c4d3e8;
+}
+
+.wgrid__filter {
+  border-color: #94a3b8 !important;
+  color: var(--zt-ink-strong) !important;
+  background-color: #ffffff !important;
+}
+
+.wgrid__filter:hover {
+  border-color: var(--zt-ink-strong) !important;
+  background-color: #e2ebf6 !important;
+}
+
+.wgrid__filter[aria-pressed="true"] {
+  border-color: var(--zt-orange) !important;
+  background-color: var(--zt-orange) !important;
+  color: #ffffff !important;
+}
+
+.study__tags li {
+  background-color: rgba(253, 86, 0, 0.12) !important;
+  border-color: rgba(253, 86, 0, 0.45) !important;
+  color: #c2410c !important;
+  font-weight: 600 !important;
+}
+
+/* --------------------------------------------------------------------------
+   5. Selected Work Case Study Cards (.case) Contrast & Refinement
+   -------------------------------------------------------------------------- */
+.case {
+  border: 1px solid rgba(15, 30, 58, 0.12);
+  box-shadow: 0 16px 38px -14px rgba(7, 13, 25, 0.1) !important;
+}
+
+.case__kicker {
+  background: rgba(255, 255, 255, 0.92) !important;
+  border: 1px solid rgba(15, 30, 58, 0.12);
+  color: var(--zt-ink-strong) !important;
+}
+
+.case__title {
+  color: var(--zt-ink-strong) !important;
+}
+
+.case__desc {
+  color: #1e293b !important;
+}
+
+/* Fix invisible pale dt labels inside case study cards */
+.case__meta dt {
+  color: #c2410c !important;
+  letter-spacing: 0.08em;
+}
+
+.case__meta dd {
+  color: var(--zt-ink-strong) !important;
+}
+
+.case__person {
+  background: #ffffff !important;
+  border: 1px solid rgba(15, 30, 58, 0.1);
+  box-shadow: 0 8px 20px -8px rgba(7, 13, 25, 0.08);
+}
+
+html .work__bar-in,
+html[data-perf="low"] .work__bar-in {
+  background: rgba(237, 242, 249, 0.96) !important;
+}
+
+.work__bar-count span {
+  color: #475569 !important;
+}
+
+/* --------------------------------------------------------------------------
+   6. Deliver Section (Dark Sticky Showcase), Build Stages & Principles Bento
+   -------------------------------------------------------------------------- */
+.deliver {
+  background: linear-gradient(180deg, #070e1c 0%, #0b162c 100%) !important;
+}
+
+.deliver__bar {
+  background: #070e1c !important;
+}
+
+/* Improve readability of non-active service rows while preserving active focus */
+.svc {
+  opacity: 0.58 !important;
+}
+
+.svc:hover {
+  opacity: 0.82 !important;
+}
+
+.svc.is-active {
+  opacity: 1 !important;
+}
+
+.svc__desc {
+  color: #cbd5e1 !important;
+}
+
+.svc.is-active .svc__desc {
+  color: #e2e8f0 !important;
+}
+
+.svc__chips li {
+  color: #cbd5e1 !important;
+  border-color: #334155 !important;
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.svc.is-active .svc__chips li {
+  color: #ffffff !important;
+  border-color: rgba(253, 86, 0, 0.65) !important;
+  background: rgba(253, 86, 0, 0.12);
+}
+
+/* How We Build 6-stage pipeline cards */
+.stage {
+  background: #ffffff !important;
+  border: 1px solid rgba(253, 86, 0, 0.38) !important;
+  box-shadow: 0 12px 30px -12px rgba(7, 13, 25, 0.08) !important;
+}
+
+.chips li {
+  background: #edf2f9 !important;
+  border: 1px solid #d0dcea !important;
+  color: var(--zt-ink-strong) !important;
+  font-weight: 500 !important;
+}
+
+/* Principles Bento Grid Cards & Orbit Hub */
+.pcard {
+  border: 1px solid rgba(15, 30, 58, 0.1);
+  box-shadow: 0 12px 30px -12px rgba(7, 13, 25, 0.08) !important;
+}
+
+.pcard--dark {
+  --pcard-bg: #091326 !important;
+  border-color: rgba(255, 255, 255, 0.12) !important;
+}
+
+.pcard--dark .pcard__desc {
+  color: #cbd5e1 !important;
+}
+
+.orbit__hub {
+  background: linear-gradient(
+    135deg,
+    rgba(253, 86, 0, 0.22),
+    rgba(37, 99, 235, 0.18)
+  ) !important;
+  border-color: #fd5600 !important;
+}
+
+.orbit__node {
+  background: #ffffff !important;
+  border-color: #38bdf8 !important;
+  color: var(--zt-ink-strong) !important;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25);
+}
+
+/* --------------------------------------------------------------------------
+   7. Comparison Table (.cmp), Inquiry Form & Footer Visibility
+   -------------------------------------------------------------------------- */
+.cmp {
+  background: #ffffff !important;
+  border: 1px solid #cbd8ea !important;
+  box-shadow: 0 18px 44px -16px rgba(7, 13, 25, 0.09);
+}
+
+.cmp__row--zee {
+  background: linear-gradient(
+    90deg,
+    rgba(253, 86, 0, 0.1) 0%,
+    rgba(253, 86, 0, 0.04) 100%
+  ) !important;
+  border: 2px solid #fd5600 !important;
+}
+
+.cmp__body .cmp__row:not(.cmp__row--zee):not(:last-child) {
+  border-bottom: 1px solid #d5e0ee !important;
+}
+
+.btn--ink:hover {
+  background: var(--zt-orange) !important;
+  color: #ffffff !important;
+}
+
+/* Inquiry Form glass contrast backing for guaranteed field visibility */
+.inquiry__card .form {
+  background: rgba(7, 13, 25, 0.48);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 18px;
+  padding: clamp(20px, 2.5vw, 36px);
+}
+
+.field label,
+.field legend {
+  color: #ffffff !important;
+}
+
+.field input::placeholder,
+.field textarea::placeholder,
+.field__phone select {
+  color: #e2e8f0 !important;
+}
+
+.steps li > span:last-child,
+.inquiry__person span {
+  color: #e2e8f0 !important;
+}
+
+/* Footer email pill & links visibility */
+.footer {
+  --line: rgba(255, 255, 255, 0.24) !important;
+}
+
+.footer__email {
+  color: var(--zt-ink-strong) !important;
+  font-weight: 500 !important;
+}
+
+.footer__email:hover {
+  color: var(--zt-orange) !important;
+}
+
+.footer__col ul {
+  color: rgba(255, 255, 255, 0.94) !important;
+}
+
+/* --------------------------------------------------------------------------
+   8. Card Hover Elevation, Collage Keyframes & Testimonial Carousel
+   -------------------------------------------------------------------------- */
 .card,
 .area,
 .wcard,
-.rcard {
-  box-shadow: 0 10px 30px -12px rgba(10, 22, 46, 0.06);
+.rcard,
+.pcard,
+.stage {
   transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1),
     box-shadow 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
 .card:hover,
 .area:hover,
-.wcard:hover {
+.wcard:hover,
+.pcard:hover,
+.stage:hover {
   transform: translateY(-4px);
-  box-shadow: 0 18px 40px -12px rgba(10, 22, 46, 0.12);
+  box-shadow: 0 20px 42px -12px rgba(7, 13, 25, 0.13) !important;
 }
 
-/* Hero Collage Column Continuous Scroll Keyframes */
 @keyframes collage-scroll-up {
   0% {
     transform: translate3d(0, 0, 0);
@@ -141,7 +628,6 @@ html[data-perf="low"] .work__bar-in {
   animation-play-state: paused;
 }
 
-/* Testimonial Carousel Track Translation */
 .testi__track {
   transform: translate3d(
     calc(var(--active-idx, 0) * -1617 * var(--u)),
@@ -159,4 +645,3 @@ html[data-perf="low"] .work__bar-in {
     );
   }
 }
-

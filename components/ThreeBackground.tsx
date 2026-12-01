@@ -104,27 +104,27 @@ export default function ThreeBackground({
           float radial = length(p * vec2(1.35, 1.0));
 
           if (uIsDark > 0.5) {
-            // Deep carbon & royal navy with warm MoonTech orange/cobalt glow
-            vec3 baseDark = vec3(0.04, 0.06, 0.11);
-            vec3 navyGlow = vec3(0.07, 0.16, 0.34);
-            vec3 orangeAccent = vec3(0.99, 0.34, 0.02);
-            vec3 col = mix(baseDark, navyGlow, smoothstep(0.75, 0.0, radial + wave1 * 0.15));
-            col = mix(col, orangeAccent, smoothstep(0.55, -0.2, length(p - vec2(0.18, 0.05)) + wave2 * 0.18) * 0.38);
+            // Deep obsidian navy & royal cobalt with MoonTech signal orange glow
+            vec3 baseDark = vec3(0.031, 0.055, 0.11);   // #080E1C
+            vec3 navyGlow = vec3(0.075, 0.165, 0.345);  // #132A58
+            vec3 orangeAccent = vec3(0.992, 0.337, 0.0); // #FD5600
+            vec3 col = mix(baseDark, navyGlow, smoothstep(0.78, 0.0, radial + wave1 * 0.14));
+            col = mix(col, orangeAccent, smoothstep(0.55, -0.2, length(p - vec2(0.22, 0.05)) + wave2 * 0.16) * 0.34);
             gl_FragColor = vec4(col, 1.0);
           } else {
-            // Modern crisp architectural slate-ivory with subtle warm amber-coral-indigo aura
+            // Crisp architectural slate-ivory with soft cobalt & warm amber-orange focal aura shifted away from left text
             vec3 baseLight = vec3(0.957, 0.969, 0.984); // #F4F7FB
-            vec3 softBlue = vec3(0.898, 0.929, 0.976);  // #E5EDF9
-            vec3 warmAmber = vec3(0.992, 0.62, 0.24);   // Soft MoonTech amber
-            vec3 warmCoral = vec3(0.98, 0.36, 0.15);    // MoonTech signal orange
+            vec3 softBlue = vec3(0.886, 0.925, 0.976);  // #E2ECF9
+            vec3 warmAmber = vec3(0.992, 0.64, 0.28);   // Soft MoonTech amber
+            vec3 warmCoral = vec3(0.992, 0.337, 0.0);   // MoonTech signal orange
 
-            vec2 centerAura = uv - vec2(0.42, 0.50) - uPointer * 0.06;
-            float distAura = length(centerAura * vec2(1.1, 1.65));
+            vec2 centerAura = uv - vec2(0.56, 0.52) - uPointer * 0.05;
+            float distAura = length(centerAura * vec2(1.15, 1.55));
 
-            vec3 col = mix(baseLight, softBlue, smoothstep(0.0, 0.9, uv.x * 0.7 + uv.y * 0.3 + wave1 * 0.12));
-            float auraMask = smoothstep(0.52, 0.02, distAura + wave2 * 0.08);
+            vec3 col = mix(baseLight, softBlue, smoothstep(0.0, 0.95, uv.x * 0.75 + uv.y * 0.25 + wave1 * 0.1));
+            float auraMask = smoothstep(0.48, 0.02, distAura + wave2 * 0.07);
             vec3 auraColor = mix(warmAmber, warmCoral, smoothstep(-0.4, 0.6, wave1));
-            col = mix(col, auraColor, auraMask * 0.34);
+            col = mix(col, auraColor, auraMask * 0.24);
 
             gl_FragColor = vec4(col, 1.0);
           }
@@ -136,50 +136,52 @@ export default function ThreeBackground({
     scene.add(bgPlane);
 
     // 3. Balanced 3-Point Studio Lighting Rig
-    const hemiLight = new THREE.HemisphereLight(0xeef4ff, 0x1e293b, 1.1);
+    const hemiLight = new THREE.HemisphereLight(0xf4f7fb, 0x1e293b, 1.25);
     scene.add(hemiLight);
 
-    const keyLight = new THREE.DirectionalLight(0xfff5e6, 2.2);
+    const keyLight = new THREE.DirectionalLight(0xfff7ed, 2.3);
     keyLight.position.set(5, 6, 7);
     scene.add(keyLight);
 
-    const rimLight = new THREE.DirectionalLight(0xfd5600, 1.8);
+    const rimLight = new THREE.DirectionalLight(0xfd5600, 1.75);
     rimLight.position.set(-6, -4, 4);
     scene.add(rimLight);
 
     // 4. Composite 6-Part Procedural 3D Architectural Orbital Gyroscope (THREE.Group)
+    // Positioned in the center-right visual window (x=0.85 on light hero, x=2.4 on dark hero)
+    // so it never collides with left-aligned hero typography
     const heroGroup = new THREE.Group();
-    heroGroup.position.set(variant === 'dark' ? 2.4 : -0.6, 0.15, 0);
+    heroGroup.position.set(variant === 'dark' ? 2.4 : 0.85, 0.12, -0.35);
     scene.add(heroGroup);
 
-    // Materials with varied roughness & metalness (>= 0.25 difference)
+    // Materials with varied roughness & metalness (>= 0.25 difference) and cohesive architectural tones
     const coreMat = new THREE.MeshPhysicalMaterial({
-      color: variant === 'dark' ? 0x1e3a8a : 0x0f172a,
-      metalness: 0.92,
-      roughness: 0.14,
+      color: variant === 'dark' ? 0x1e3a8a : 0x1e293b,
+      metalness: 0.88,
+      roughness: 0.16,
       clearcoat: 1.0,
-      clearcoatRoughness: 0.1,
+      clearcoatRoughness: 0.12,
     });
 
     const ringOuterMat = new THREE.MeshStandardMaterial({
       color: 0xfd5600,
-      metalness: 0.65,
+      metalness: 0.62,
       roughness: 0.42,
     });
 
     const ringInnerMat = new THREE.MeshPhysicalMaterial({
-      color: variant === 'dark' ? 0x93c5fd : 0x334155,
-      metalness: 0.88,
+      color: variant === 'dark' ? 0x93c5fd : 0x475569,
+      metalness: 0.85,
       roughness: 0.18,
-      transmission: isSoftwareGl ? 0 : 0.65,
+      transmission: isSoftwareGl ? 0 : 0.68,
       transparent: true,
-      opacity: isSoftwareGl ? 0.55 : 0.92,
+      opacity: isSoftwareGl ? 0.55 : 0.9,
       ior: 1.5,
       thickness: 0.8,
     });
 
     const nodeMat = new THREE.MeshStandardMaterial({
-      color: 0xff7200,
+      color: 0xff6b1a,
       metalness: 0.4,
       roughness: 0.55,
     });

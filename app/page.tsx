@@ -868,7 +868,7 @@ export default function HomePage() {
               <div className="work__list">
                 <article
                   className="case"
-                  style={{ '--case-bg': '#ff8db7' } as React.CSSProperties}
+                  style={{ '--case-bg': '#fbe9e0' } as React.CSSProperties}
                 >
                   <div className="case__body">
                     <p className="case__kicker">
@@ -936,7 +936,7 @@ export default function HomePage() {
 
                 <article
                   className="case"
-                  style={{ '--case-bg': '#22c55e' } as React.CSSProperties}
+                  style={{ '--case-bg': '#e6effc' } as React.CSSProperties}
                 >
                   <div className="case__body">
                     <p className="case__kicker">
@@ -1000,7 +1000,7 @@ export default function HomePage() {
 
                 <article
                   className="case"
-                  style={{ '--case-bg': '#27d4f2' } as React.CSSProperties}
+                  style={{ '--case-bg': '#e4f2ee' } as React.CSSProperties}
                 >
                   <div className="case__body">
                     <p className="case__kicker">
@@ -1607,7 +1607,7 @@ export default function HomePage() {
 
               <article
                 className="pcard"
-                style={{ '--pcard-bg': '#fff7a3' } as React.CSSProperties}
+                style={{ '--pcard-bg': '#fdf2e9' } as React.CSSProperties}
               >
                 <div className="pcard__copy">
                   <p className="pcard__kicker">03 / full-stack alignment</p>
@@ -1646,7 +1646,7 @@ export default function HomePage() {
 
               <article
                 className="pcard"
-                style={{ '--pcard-bg': '#afd6ff' } as React.CSSProperties}
+                style={{ '--pcard-bg': '#ebf2fc' } as React.CSSProperties}
               >
                 <div className="pcard__copy">
                   <p className="pcard__kicker">04 / Quality throughout</p>
@@ -1673,7 +1673,7 @@ export default function HomePage() {
 
               <article
                 className="pcard"
-                style={{ '--pcard-bg': '#ffc9dd' } as React.CSSProperties}
+                style={{ '--pcard-bg': '#f4f7fc' } as React.CSSProperties}
               >
                 <div className="pcard__copy">
                   <p className="pcard__kicker">05 / Ownership after launch</p>
@@ -1701,7 +1701,7 @@ export default function HomePage() {
 
               <article
                 className="pcard"
-                style={{ '--pcard-bg': '#cbc5ff' } as React.CSSProperties}
+                style={{ '--pcard-bg': '#eef0fa' } as React.CSSProperties}
               >
                 <div className="pcard__copy">
                   <p className="pcard__kicker">06 / Support for what’s next</p>
@@ -1806,8 +1806,8 @@ export default function HomePage() {
                         className="cmp__bubble"
                         style={
                           {
-                            '--ring': '#23d400',
-                            '--glow': 'rgba(185, 242, 39, 0.14)',
+                            '--ring': '#fd5600',
+                            '--glow': 'rgba(253, 86, 0, 0.16)',
                           } as React.CSSProperties
                         }
                       >
@@ -1848,7 +1848,12 @@ export default function HomePage() {
                     <div className="cmp__label" role="rowheader">
                       <span
                         className="cmp__bubble"
-                        style={{ '--ring': '#fd5600' } as React.CSSProperties}
+                        style={
+                          {
+                            '--ring': '#2563eb',
+                            '--glow': 'rgba(37, 99, 235, 0.14)',
+                          } as React.CSSProperties
+                        }
                       >
                         <img
                           src="/brand/tech/icon-team-3.svg"
@@ -1917,7 +1922,12 @@ export default function HomePage() {
                     <div className="cmp__label" role="rowheader">
                       <span
                         className="cmp__bubble"
-                        style={{ '--ring': '#b9f227' } as React.CSSProperties}
+                        style={
+                          {
+                            '--ring': '#0d9488',
+                            '--glow': 'rgba(13, 148, 136, 0.14)',
+                          } as React.CSSProperties
+                        }
                       >
                         <img
                           src="/brand/tech/icon-buildings-3.svg"

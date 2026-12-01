@@ -10,6 +10,7 @@ import {
   InquirySection,
   RotatingStamp,
 } from '@/components/SharedSections';
+import ThreeBackground from '@/components/ThreeBackground';
 
 const TECH_ROW_1 = [
   { name: 'React', icon: '/brand/tech/react.svg' },
@@ -287,10 +288,11 @@ export default function HomePage() {
       <main id="main">
         {/* 1. HERO SECTION */}
         <section
-          className="hero no-gl"
+          className="hero"
           id="hero"
           aria-labelledby="hero-title"
         >
+          <ThreeBackground variant="light" />
           <div className="collage" aria-hidden="true" data-intro="true">
             <div className="collage__panel">
               <div className="collage__col collage__col--1">

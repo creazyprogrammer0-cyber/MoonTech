@@ -71,6 +71,8 @@ export const metadata: Metadata = {
   },
 };
 
+import ClientRoot from '@/components/ClientRoot';
+
 export default function RootLayout({
   children,
 }: {
@@ -82,7 +84,9 @@ export default function RootLayout({
       suppressHydrationWarning
       className={`${jakarta.variable} ${playfair.variable} ${inter.variable} ${montserrat.variable} ${zilla.variable} ${play.variable}`}
     >
-      <body suppressHydrationWarning>{children}</body>
+      <body suppressHydrationWarning>
+        <ClientRoot>{children}</ClientRoot>
+      </body>
     </html>
   );
 }

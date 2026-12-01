@@ -8,6 +8,7 @@ import {
   TestimonialsSection,
 } from '@/components/SharedSections';
 import { SERVICES_DATA } from '@/lib/moontech-data';
+import ThreeBackground from '@/components/ThreeBackground';
 
 export default function ServicesPage() {
   return (
@@ -16,7 +17,7 @@ export default function ServicesPage() {
 
       <main id="main">
         <section
-          className="dark-hero"
+          className="dark-hero is-gl"
           aria-labelledby="dark-hero-title"
           data-nav-theme="dark"
         >
@@ -29,6 +30,7 @@ export default function ServicesPage() {
             decoding="async"
             className="dark-hero__bg"
           />
+          <ThreeBackground variant="dark" />
           <img
             src="/brand/orbit-web.webp"
             width={1874}

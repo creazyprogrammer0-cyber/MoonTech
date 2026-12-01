@@ -1,0 +1,35 @@
+@import "tailwindcss";
+
+@keyframes collage-scroll-up {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(0, -50%, 0);
+  }
+}
+
+@keyframes collage-scroll-down {
+  0% {
+    transform: translate3d(0, -50%, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.collage__col--1 {
+  animation: collage-scroll-up 38s linear infinite;
+}
+
+.collage__col--2 {
+  animation: collage-scroll-down 44s linear infinite;
+}
+
+.collage__col--3 {
+  animation: collage-scroll-up 41s linear infinite;
+}
+
+.collage__panel:hover .collage__col {
+  animation-play-state: paused;
+}

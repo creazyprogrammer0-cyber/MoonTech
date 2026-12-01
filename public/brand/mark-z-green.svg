@@ -1,0 +1,7 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="60" height="60" viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <g>
+    <path d="M9 46V16H20L30 33L40 16H51V46H41V28.5L30 45H29.8L19 28.5V46H9Z" fill="#001C47"/>
+    <path d="M30 13L41 28.5L51 16V13H30Z" fill="#13B97D"/>
+    <circle cx="50" cy="14" r="4" fill="#13B97D"/>
+  </g>
+</svg>

@@ -268,15 +268,40 @@ export default function HomePage() {
   const [activeSvcIdx, setActiveSvcIdx] = useState(0);
   const [showFloatBar, setShowFloatBar] = useState(false);
   const [reelModalOpen, setReelModalOpen] = useState(false);
+  const [scrollProgress, setScrollProgress] = useState(0);
 
   useEffect(() => {
     const onScroll = () => {
       const y = window.scrollY;
       const docHeight = document.documentElement.scrollHeight;
       setShowFloatBar(y > 540 && y < docHeight - 1600);
+
+      const mainEl = document.getElementById('main');
+      if (mainEl) {
+        const rect = mainEl.getBoundingClientRect();
+        const totalScrollable = Math.max(
+          1,
+          mainEl.offsetHeight - window.innerHeight
+        );
+        const scrolled = Math.min(
+          totalScrollable,
+          Math.max(0, -rect.top)
+        );
+        setScrollProgress(Math.round((scrolled / totalScrollable) * 100));
+      } else {
+        const maxScroll = Math.max(1, docHeight - window.innerHeight);
+        setScrollProgress(
+          Math.min(100, Math.max(0, Math.round((y / maxScroll) * 100)))
+        );
+      }
     };
+    onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
+    window.addEventListener('resize', onScroll, { passive: true });
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onScroll);
+    };
   }, []);
 
   const activeSvc = DELIVER_ITEMS[activeSvcIdx] || DELIVER_ITEMS[0];
@@ -286,6 +311,21 @@ export default function HomePage() {
       <SiteHeader />
 
       <main id="main">
+        {/* Subtle Horizontal Scroll Progress Bar at top of main container */}
+        <div
+          className="main-scroll-progress"
+          role="progressbar"
+          aria-label="Homepage section scroll progress"
+          aria-valuemin={0}
+          aria-valuemax={100}
+          aria-valuenow={scrollProgress}
+        >
+          <div
+            className="main-scroll-progress__bar"
+            style={{ transform: `scaleX(${scrollProgress / 100})` }}
+          />
+        </div>
+
         {/* 1. HERO SECTION */}
         <section
           className="hero"

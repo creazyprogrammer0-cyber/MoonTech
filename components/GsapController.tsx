@@ -220,6 +220,28 @@ export default function GsapController() {
         btn.addEventListener('mousemove', onMove);
         btn.addEventListener('mouseleave', onLeave);
       });
+
+      // 8. Horizontal scroll progress bar scrubbed across #main sections
+      const progressBar = document.querySelector<HTMLElement>(
+        '.main-scroll-progress__bar'
+      );
+      const mainContainer = document.getElementById('main');
+      if (progressBar && mainContainer) {
+        gsap.fromTo(
+          progressBar,
+          { scaleX: 0 },
+          {
+            scaleX: 1,
+            ease: 'none',
+            scrollTrigger: {
+              trigger: mainContainer,
+              start: 'top top',
+              end: 'bottom bottom',
+              scrub: 0.15,
+            },
+          }
+        );
+      }
     });
 
     return () => {
